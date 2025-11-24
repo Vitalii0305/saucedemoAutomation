@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+.venv/
+env/
+venv/
+
+# PyCharm
+.idea/
+
+# Allure
+allure-results/
+allure-report/
+
+# Selenium downloads
+*.log
+
+# Windows
+Thumbs.db
