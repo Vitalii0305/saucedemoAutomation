@@ -1,31 +1,39 @@
 import allure
-from pages.cart_page import CartPage
-from pages.inventory_page import InventoryPage
+from selenium.webdriver.common.by import By
 from pages.login_page import LoginPage
+from pages.inventory_page import InventoryPage
+from pages.cart_page import CartPage
 
-@allure.feature("Inventory")
-@allure.description("Check adding item to cart")
-class TestInventory:
+@allure.feature("Cart")
+class TestCart:
 
-    @allure.story("Add product to cart")
-    def test_add_to_cart(self, driver):
+    @allure.story("Remove item from cart")
+    def test_remove_item(self, driver):
+        # Login
         login = LoginPage(driver)
         login.open()
         login.enter_username("standard_user")
         login.enter_password("secret_sauce")
         login.click_login()
 
-        assert "inventory" in driver.current_url
-
+        # Add item
         inventory = InventoryPage(driver)
         inventory.add_item_to_cart("sauce-labs-backpack")
 
-        count = inventory.get_badge_item_count()
-        assert count == "1", "Badge counter must be 1"
-
+        # Go to cart
         inventory.open_cart()
 
         cart = CartPage(driver)
-        product_name = cart.get_product_name()
 
-        assert product_name == "Sauce Labs Backpack"
+        # Verify item exists
+        assert cart.get_product_name() == "Sauce Labs Backpack", "Item not found in cart"
+
+        # Remove item
+        cart.remove_item("sauce-labs-backpack")
+
+        # Badge should disappear
+        badge = driver.find_elements(By.CSS_SELECTOR, ".shopping_cart_badge")
+        assert len(badge) == 0, "Cart badge should disappear after removal"
+
+        # Item should be absent now
+        assert cart.is_item_present("sauce-labs-backpack") is False, "Item still present after removal"

@@ -5,7 +5,7 @@ import allure
 class InventoryPage(BasePage):
 
     @allure.step("Add item '{item_name}' to cart")
-    def add_item_to_cart(self, item_name):
+    def add_item_to_cart(self, item_name: str):
         locator = (By.ID, f"add-to-cart-{item_name}")
         self.click(locator)
 
